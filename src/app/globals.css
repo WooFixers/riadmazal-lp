@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --rm-forest: #112e1f;
+  --rm-forest-dark: #0a1e14;
+  --rm-forest-card: #163827;
+  --rm-cream: #f7f4ee;
+  --rm-sand: #eae2d3;
+  --rm-gold: #c9a45a;
+  --rm-gold-hover: #b89146;
+  --rm-terracotta: #9c6a44;
+  --rm-ink: #16221b;
+  --rm-muted: #5a635d;
+  --rm-border: #dfd8ca;
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--rm-cream);
+  color: var(--rm-ink);
+  font-family: var(--font-sans);
+}
