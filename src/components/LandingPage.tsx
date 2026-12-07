@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/gtm";
 import {
@@ -11,7 +11,6 @@ import {
 } from "@/locales";
 
 type DateOption = "dec30" | "dec31";
-type BookingType = "double" | "group" | "exclusive";
 
 interface LandingPageProps {
   dict: Dictionary;
@@ -22,8 +21,13 @@ const WHATSAPP_URL =
   "https://wa.me/212661148783?text=Hello%20Riad%20Mazal%2C%20I%20would%20like%20to%20inquire%20about%20the%20New%20Year%27s%20Eve%20stay.";
 
 export function LandingPage({ dict, locale }: LandingPageProps) {
+  const privatizationOption = dict.quote.fields.privatizationOption;
   const [selectedDate, setSelectedDate] = useState<DateOption>("dec30");
-  const [bookingType, setBookingType] = useState<BookingType>("double");
+  const [selectedRooms, setSelectedRooms] = useState<string[]>([
+    dict.rooms.items[0]?.name ?? "Suite Beldi",
+  ]);
+  const [roomsDropdownOpen, setRoomsDropdownOpen] = useState(false);
+  const roomsDropdownRef = useRef<HTMLDivElement>(null);
   const [guests, setGuests] = useState<string>("2");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -38,18 +42,68 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        roomsDropdownRef.current &&
+        !roomsDropdownRef.current.contains(event.target as Node)
+      ) {
+        setRoomsDropdownOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setRoomsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  const toggleRoomSelection = (option: string) => {
+    setSubmitError(null);
+    if (option === privatizationOption) {
+      setSelectedRooms((prev) =>
+        prev.includes(privatizationOption) ? [] : [privatizationOption]
+      );
+      return;
+    }
+
+    setSelectedRooms((prev) => {
+      const withoutPrivatization = prev.filter(
+        (item) => item !== privatizationOption
+      );
+      return withoutPrivatization.includes(option)
+        ? withoutPrivatization.filter((item) => item !== option)
+        : [...withoutPrivatization, option];
+    });
+  };
+
   const scrollToQuote = (
-    type?: BookingType,
+    presetRoom?: string,
     date?: DateOption,
     source?: string
   ) => {
-    if (type) {
-      setBookingType(type);
-      if (type === "double") setGuests("2");
-      if (type === "group") setGuests("3");
-      if (type === "exclusive") setGuests("12");
+    if (presetRoom) {
+      if (presetRoom === privatizationOption) {
+        setSelectedRooms([privatizationOption]);
+        setGuests("12");
+      } else {
+        setSelectedRooms((prev) => {
+          const withoutPrivatization = prev.filter(
+            (item) => item !== privatizationOption
+          );
+          return withoutPrivatization.includes(presetRoom)
+            ? withoutPrivatization
+            : [...withoutPrivatization, presetRoom];
+        });
+      }
       trackEvent("select_room_option", {
-        booking_type: type,
+        room: presetRoom,
         locale,
         source: source ?? "room_card",
       });
@@ -70,6 +124,11 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (selectedRooms.length === 0) {
+      setSubmitError(dict.quote.fields.roomsRequiredError);
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError(null);
 
@@ -80,7 +139,7 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
         body: JSON.stringify({
           locale,
           checkIn: selectedDate,
-          bookingType,
+          selectedRooms,
           guests: Number(guests) || 1,
           fullName,
           email,
@@ -101,7 +160,7 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
       trackEvent("generate_lead", {
         locale,
         check_in_date: selectedDate,
-        booking_type: bookingType,
+        selected_rooms: selectedRooms.join(", "),
         guests: Number(guests) || 1,
       });
       setSubmitted(true);
@@ -308,10 +367,12 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
                     <span className="block font-serif text-sm text-[#9c6a44] mb-4">
                       0{idx + 1}
                     </span>
-                    <h3 className="font-serif text-xl text-[#16221b] leading-snug mb-1.5">
+                    <h3 className="font-serif text-xl text-[#16221b] leading-snug mb-2">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-[#6d746e]">{card.subtitle}</p>
+                    <p className="text-xs text-[#6d746e] leading-relaxed">
+                      {card.subtitle}
+                    </p>
                   </div>
                   <div className="mt-5 flex justify-end text-sm text-[#c9a45a]">
                     ✓
@@ -414,99 +475,30 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Double Room Card */}
-              <div className="bg-[#faf8f4] border border-[#e5dfd2] rounded-sm overflow-hidden flex flex-col">
-                <div className="aspect-[16/10] overflow-hidden bg-[#cfcab6]">
-                  <img
-                    src="/images/rooms.webp"
-                    alt={dict.rooms.double.imageAlt}
-                    className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
-                  <div>
-                    <p className="text-[11px] tracking-[0.16em] uppercase text-[#9c6a44] font-semibold mb-3">
-                      {dict.rooms.double.badge}
-                    </p>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#16221b] mb-2">
-                      {dict.rooms.double.title}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {dict.rooms.items.map((room) => (
+                <div
+                  key={room.name}
+                  className="bg-[#faf8f4] border border-[#e5dfd2] rounded-sm overflow-hidden group"
+                >
+                  <div
+                    className="w-full h-[220px] overflow-hidden bg-[#cfcab6]"
+                    style={{ height: "220px" }}
+                  >
+                    <img
+                      src={room.image}
+                      alt={room.name}
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  </div>
+                  <div className="px-6 py-5">
+                    <h3 className="font-serif text-2xl text-[#16221b]">
+                      {room.name}
                     </h3>
-                    <p className="text-sm text-[#5a635d] mb-7">
-                      {dict.rooms.double.description}
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="mb-5">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="font-serif text-3xl text-[#16221b]">
-                          {dict.rooms.double.price}
-                        </span>
-                        <span className="text-xs text-[#6d746e]">
-                          {dict.rooms.double.perNight}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#6d746e] mt-1">
-                        {dict.rooms.double.totalNote}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => scrollToQuote("double")}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-[#112e1f] hover:bg-[#19402b] text-[#f7f4ee] text-xs sm:text-sm font-medium py-3.5 px-5 rounded-sm transition-colors cursor-pointer"
-                    >
-                      <span>{dict.rooms.double.cta}</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
                   </div>
                 </div>
-              </div>
-
-              {/* Triple & Quadruple Rooms Card */}
-              <div className="bg-[#faf8f4] border border-[#e5dfd2] rounded-sm overflow-hidden flex flex-col">
-                <div className="aspect-[16/10] overflow-hidden bg-[#dfceb4]">
-                  <img
-                    src="/images/room-rose.jpg"
-                    alt={dict.rooms.group.imageAlt}
-                    className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
-                  <div>
-                    <p className="text-[11px] tracking-[0.16em] uppercase text-[#9c6a44] font-semibold mb-3">
-                      {dict.rooms.group.badge}
-                    </p>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#16221b] mb-2">
-                      {dict.rooms.group.title}
-                    </h3>
-                    <p className="text-sm text-[#5a635d] mb-7">
-                      {dict.rooms.group.description}
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="mb-5">
-                      <p className="font-serif text-3xl text-[#16221b]">
-                        {dict.rooms.group.price}
-                      </p>
-                      <p className="text-xs text-[#6d746e] mt-1">
-                        {dict.rooms.group.totalNote}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => scrollToQuote("group")}
-                      className="w-full inline-flex items-center justify-center gap-2 border border-[#cfc6b4] hover:border-[#112e1f] bg-transparent text-[#16221b] text-xs sm:text-sm font-medium py-3.5 px-5 rounded-sm transition-colors cursor-pointer"
-                    >
-                      <span>{dict.rooms.group.cta}</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -547,7 +539,9 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
 
               <button
                 type="button"
-                onClick={() => scrollToQuote("exclusive")}
+                onClick={() =>
+                  scrollToQuote(privatizationOption, undefined, "exclusivity")
+                }
                 className="inline-flex items-center gap-2.5 bg-[#c9a45a] hover:bg-[#b89146] text-[#112e1f] text-sm font-medium px-6 py-3.5 rounded-sm transition-colors cursor-pointer"
               >
                 <span>{dict.exclusivity.cta}</span>
@@ -609,7 +603,7 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
               {/* Courtyard - tall left */}
               <div className="md:col-span-5 relative rounded-sm overflow-hidden bg-[#cfcab6] min-h-[320px] md:min-h-[420px] group">
                 <img
-                  src="/images/terrace-ground.jpg"
+                  src="/images/cascade.jpg"
                   alt={dict.gallery.courtyard.alt}
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                 />
@@ -647,7 +641,7 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
 
                 <div className="sm:col-span-2 relative rounded-sm overflow-hidden bg-[#dfceb4] min-h-[220px] group">
                   <img
-                    src="/images/salon-marocain.jpg"
+                    src="/images/salon-riad.jpg"
                     alt={dict.gallery.dining.alt}
                     className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                   />
@@ -776,34 +770,27 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
                 {dict.quote.description}
               </p>
 
-              <div className="space-y-4 text-xs sm:text-sm">
-                <div>
-                  <p className="text-[#b8c4bc] mb-1">{dict.quote.preferChat}</p>
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      trackEvent("whatsapp_click", {
-                        location: "quote_section",
-                        locale,
-                      })
-                    }
-                    className="inline-flex items-center gap-2 text-[#c9a45a] hover:underline font-medium"
-                  >
-                    <span>{dict.quote.whatsappLabel}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <p className="text-[#b8c4bc] mt-1">
-                    {dict.quote.whatsappNumber}
-                  </p>
-                </div>
-
-                <p className="text-xs text-[#b8c4bc] pt-2">
-                  <span className="text-[#c9a45a] mr-1.5" aria-hidden="true">
-                    ✓
-                  </span>
-                  {dict.quote.noPayment}
+              <div className="space-y-3">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#b8c4bc]">
+                  {dict.quote.preferChat}
+                </p>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("whatsapp_click", {
+                      location: "quote_section",
+                      locale,
+                    })
+                  }
+                  className="inline-flex items-center gap-3 bg-[#c9a45a] hover:bg-[#b89146] text-[#112e1f] font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors shadow-md"
+                >
+                  <span>{dict.quote.whatsappLabel}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <p className="text-sm font-medium text-[#e4dfd3] tracking-wide">
+                  {dict.quote.whatsappNumber}
                 </p>
               </div>
             </div>
@@ -863,31 +850,108 @@ export function LandingPage({ dict, locale }: LandingPageProps) {
                       </select>
                     </div>
 
-                    <div>
+                    <div ref={roomsDropdownRef} className="relative">
                       <label
-                        htmlFor="bookingType"
+                        htmlFor="roomsSelect"
                         className="block text-xs font-medium text-[#4a544d] mb-1.5"
                       >
-                        {dict.quote.fields.bookingType}
+                        {dict.quote.fields.roomsLabel}
                       </label>
-                      <select
-                        id="bookingType"
-                        value={bookingType}
-                        onChange={(e) =>
-                          setBookingType(e.target.value as BookingType)
-                        }
-                        className="w-full bg-white border border-[#dfd8ca] rounded-xs px-3.5 py-2.5 text-sm text-[#16221b] focus:outline-none focus:border-[#112e1f]"
+                      <button
+                        id="roomsSelect"
+                        type="button"
+                        aria-haspopup="listbox"
+                        aria-expanded={roomsDropdownOpen}
+                        onClick={() => setRoomsDropdownOpen((prev) => !prev)}
+                        className="w-full bg-white border border-[#dfd8ca] rounded-xs px-3.5 py-2.5 text-sm text-[#16221b] focus:outline-none focus:border-[#112e1f] flex items-center justify-between gap-2 text-left cursor-pointer"
                       >
-                        <option value="double">
-                          {dict.quote.fields.bookingOptions.double}
-                        </option>
-                        <option value="group">
-                          {dict.quote.fields.bookingOptions.group}
-                        </option>
-                        <option value="exclusive">
-                          {dict.quote.fields.bookingOptions.exclusive}
-                        </option>
-                      </select>
+                        <span
+                          className={`truncate ${
+                            selectedRooms.length === 0
+                              ? "text-[#8c8578]"
+                              : "text-[#16221b]"
+                          }`}
+                        >
+                          {selectedRooms.length > 0
+                            ? selectedRooms.join(", ")
+                            : dict.quote.fields.roomsHint}
+                        </span>
+                        <span
+                          className="text-xs text-[#6d746e] shrink-0"
+                          aria-hidden="true"
+                        >
+                          {roomsDropdownOpen ? "▴" : "▾"}
+                        </span>
+                      </button>
+
+                      {roomsDropdownOpen ? (
+                        <div
+                          role="listbox"
+                          aria-multiselectable="true"
+                          aria-label={dict.quote.fields.roomsLabel}
+                          className="absolute z-20 mt-1 w-full bg-white border border-[#dfd8ca] rounded-xs shadow-lg py-1 max-h-64 overflow-auto"
+                        >
+                          {dict.rooms.items.map((room) => {
+                            const isSelected = selectedRooms.includes(
+                              room.name
+                            );
+                            return (
+                              <button
+                                key={room.name}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() => toggleRoomSelection(room.name)}
+                                className="w-full px-3.5 py-2 text-sm text-left flex items-center gap-2.5 hover:bg-[#f7f4ee] transition-colors cursor-pointer"
+                              >
+                                <span
+                                  className={`w-4 h-4 rounded-xs border flex items-center justify-center text-[11px] shrink-0 ${
+                                    isSelected
+                                      ? "bg-[#112e1f] border-[#112e1f] text-[#f7f4ee]"
+                                      : "border-[#cfc6b4] bg-white"
+                                  }`}
+                                  aria-hidden="true"
+                                >
+                                  {isSelected ? "✓" : ""}
+                                </span>
+                                <span className="text-[#16221b]">
+                                  {room.name}
+                                </span>
+                              </button>
+                            );
+                          })}
+
+                          <div className="my-1 border-t border-[#eee8dc]" />
+
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={selectedRooms.includes(
+                              privatizationOption
+                            )}
+                            onClick={() =>
+                              toggleRoomSelection(privatizationOption)
+                            }
+                            className="w-full px-3.5 py-2 text-sm text-left flex items-center gap-2.5 hover:bg-[#f7f4ee] transition-colors cursor-pointer"
+                          >
+                            <span
+                              className={`w-4 h-4 rounded-xs border flex items-center justify-center text-[11px] shrink-0 ${
+                                selectedRooms.includes(privatizationOption)
+                                  ? "bg-[#112e1f] border-[#112e1f] text-[#f7f4ee]"
+                                  : "border-[#cfc6b4] bg-white"
+                              }`}
+                              aria-hidden="true"
+                            >
+                              {selectedRooms.includes(privatizationOption)
+                                ? "✓"
+                                : ""}
+                            </span>
+                            <span className="font-medium text-[#112e1f]">
+                              {privatizationOption}
+                            </span>
+                          </button>
+                        </div>
+                      ) : null}
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">

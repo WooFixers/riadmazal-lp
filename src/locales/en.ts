@@ -36,19 +36,23 @@ export const en: Dictionary = {
     cards: [
       {
         title: "Round-trip airport transfers",
-        subtitle: "Arrival and departure",
+        subtitle:
+          "Private arrival & departure — just share your flight number and arrival time.",
       },
       {
         title: "Traditional Moroccan hammam & massage",
-        subtitle: "A restorative riad ritual",
+        subtitle:
+          "Includes a ~30-minute traditional black soap scrub & exfoliation followed by a 1-hour relaxing massage.",
       },
       {
         title: "New Year's Eve gala dinner",
-        subtitle: "A celebratory evening together",
+        subtitle:
+          "An authentic Moroccan feast with welcoming drinks and traditional dishes to celebrate the evening.",
       },
       {
         title: "Three nights' accommodation",
-        subtitle: "A private place to settle in",
+        subtitle:
+          "Settle into your private sanctuary and experience Marrakech at its fullest during its most vibrant season.",
       },
     ],
     bottomTagline: "Three nights. One remarkable turn of the year.",
@@ -56,59 +60,50 @@ export const en: Dictionary = {
   },
   experience: {
     eyebrow: "THE THREE-NIGHT EXPERIENCE",
-    heading: "A little more time to celebrate well.",
+    heading: "Three unhurried nights to welcome the new year.",
     description:
-      "The package is designed around the New Year's Eve gathering, with space to arrive, enjoy the riad, and take in a restorative hammam and massage.",
+      "Designed around the New Year's Eve celebration, your three-night stay gives you time to settle in without rushing—wander Marrakech during its most vibrant week, unwind in our candlelit hammam with a 30-minute traditional body scrub and 1-hour massage, and gather for a festive Moroccan dinner.",
     dates: [
       { id: "dec30", label: "Dec 30 — Jan 2" },
       { id: "dec31", label: "Dec 31 — Jan 3" },
     ],
     cta: "Check availability",
-    hammamBadge: "Traditional Moroccan hammam & massage included",
+    hammamBadge: "30-min body scrub & 1h massage included",
     hammamAlt: "Traditional Moroccan hammam at Riad Mazal",
   },
   rooms: {
-    eyebrow: "CHOOSE YOUR STAY",
-    heading: "A room for two, or room for your people.",
+    eyebrow: "ROOMS & SUITES",
+    heading: "Rooms & suites at Riad Mazal.",
     description:
-      "Select the stay that fits your celebration. Every option is on request, with no payment required to inquire.",
-    double: {
-      badge: "FOR TWO",
-      title: "Double room",
-      description: "A three-night stay for two guests.",
-      price: "From €350",
-      perNight: "/ night",
-      totalNote: "€1,050 total for 3 nights",
-      cta: "Inquire for a double room",
-      imageAlt: "Double suite at Riad Mazal",
-    },
-    group: {
-      badge: "FOR 3–4 GUESTS",
-      title: "Triple & quadruple rooms",
-      description:
-        "Small groups and families are welcome to request a room arranged for three or four guests.",
-      price: "Custom quote",
-      totalNote: "Available on request",
-      cta: "Inquire for 3–4 guests",
-      imageAlt: "Gala dining and group stay at Riad Mazal",
-    },
+      "Each room and suite is uniquely decorated with traditional Moroccan craftsmanship.",
+    items: [
+      { name: "Suite Beldi", image: "/images/rooms.webp" },
+      { name: "Suite Rose", image: "/images/room-rose.jpg" },
+      { name: "Chambre Étoile", image: "/images/rooms-alt.jpg" },
+      { name: "Chambre Bleu", image: "/images/room-bleu.jpg" },
+      { name: "Chambre Lis", image: "/images/room-lis.jpg" },
+      { name: "Chambre Soleil", image: "/images/room-soleil.webp" },
+      { name: "Chambre Lune", image: "/images/room-lune.jpg" },
+      { name: "Chambre Majorelle", image: "/images/room-majorelle.jpg" },
+    ],
   },
   exclusivity: {
     eyebrow: "A CELEBRATION ALL YOUR OWN",
     headingLine1: "Make the whole riad",
     headingLine2Italic: "your own.",
     description:
-      "For families and friends who want the riad to themselves, request an exclusive private buyout for up to 19 guests.",
+      "For families and friends who want Riad Mazal to themselves, the entire property can be privatized for up to 19 guests.",
     bullets: [
-      "Private use of the riad",
-      "The same three-night New Year's Eve package",
-      "Airport transfers, hammam, massage and gala dinner",
+      "Full privatization of the riad for up to 19 guests",
+      "Unlimited access to all riad amenities (extra charges apply for select services such as hammam or massage)",
+      "Breakfast included daily",
+      "Additional package services (transfers, hammam, massage & gala dinner) quoted separately based on group size",
     ],
     cta: "Inquire for exclusivity",
     cardBadge: "Up to 19 guests",
-    cardPrice: "€2,000",
+    cardPrice: "From €2,000",
     cardPerNight: "/ night",
-    cardTotalNote: "€6,000 total for 3 nights",
+    cardTotalNote: "Breakfast included · other services quoted per group size",
     cardTitle: "Full Riad Exclusivity",
     cardSubtitle: "Private buyout · on request",
   },
@@ -171,19 +166,19 @@ export const en: Dictionary = {
           "Our New Year's Eve celebration is offered as a three-night stay with two arrival options: December 30 to January 2, or December 31 to January 3. If you wish to extend your stay before or after, mention it in your inquiry notes.",
       },
       {
-        question: "What is included in every stay?",
+        question: "What is included in the three-night package?",
         answer:
-          "Every booking includes three nights' accommodation at Riad Mazal, round-trip Marrakech airport transfers, a traditional Moroccan hammam and relaxing massage per guest, and our New Year's Eve gala dinner.",
+          "The three-night package includes accommodation in your chosen room or suite, round-trip Marrakech airport transfers (just share your flight number and arrival time), a traditional Moroccan hammam (~30-minute black soap scrub & exfoliation) followed by a 1-hour relaxing massage, and our New Year's Eve Moroccan gala dinner with welcoming drinks.",
       },
       {
-        question: "Can I request a room for more than two guests?",
+        question: "Can I book multiple rooms or privatize the entire riad?",
         answer:
-          "Yes. We offer triple and quadruple room arrangements for small groups and families of 3 to 4 guests on custom quote, as well as full riad exclusivity for up to 19 guests.",
+          "Yes. You can select one or more of our 8 rooms and suites in the inquiry form, or choose Full Riad Privatization for up to 19 guests (from €2,000/night). Privatization includes daily breakfast and unlimited access to all riad amenities; additional services like airport transfers, hammam, massage, and gala dinner are quoted separately based on group size.",
       },
       {
         question: "Do I pay when I send an inquiry?",
         answer:
-          "No payment is required when sending an inquiry. Once we receive your preferred dates and room option, our team will confirm availability and send you a personalized quote.",
+          "No payment is required when sending an inquiry. Once you submit your preferred dates and room selection, our team will confirm availability and reply shortly with your custom quote.",
       },
     ],
   },
@@ -201,12 +196,10 @@ export const en: Dictionary = {
     formStep: "01 / 01",
     fields: {
       checkIn: "Check-in dates",
-      bookingType: "Booking type",
-      bookingOptions: {
-        double: "Double Room (2 guests)",
-        group: "Triple / Quadruple Room (3–4 guests)",
-        exclusive: "Full Riad Exclusivity (up to 19 guests)",
-      },
+      roomsLabel: "Rooms / Privatization",
+      roomsHint: "Select one or more rooms, or full riad privatization",
+      privatizationOption: "Full Riad Privatization (up to 19 guests)",
+      roomsRequiredError: "Please select at least one room or privatization.",
       guests: "Number of guests",
       fullName: "Full name",
       fullNamePlaceholder: "Your full name",

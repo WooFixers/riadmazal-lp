@@ -36,19 +36,23 @@ export const it: Dictionary = {
     cards: [
       {
         title: "Trasferimenti aeroportuali A/R",
-        subtitle: "Arrivo e partenza inclusi",
+        subtitle:
+          "Arrivo e partenza privati — ti basterà indicarci numero di volo e orario di arrivo.",
       },
       {
         title: "Hammam marocchino & massaggio",
-        subtitle: "Un rituale rigenerante in riad",
+        subtitle:
+          "Include un gommage e savonnage tradizionale (~30 min) seguito da un massaggio rilassante di 1 ora.",
       },
       {
         title: "Cenone di gala di Capodanno",
-        subtitle: "Una serata di festa insieme",
+        subtitle:
+          "Una cena marocchina festosa con drink di benvenuto e piatti tradizionali ricchi di sapori.",
       },
       {
         title: "Tre notti di soggiorno",
-        subtitle: "Un rifugio privato dove rilassarsi",
+        subtitle:
+          "Rilassati nel tuo rifugio privato e vivi Marrakech al meglio, nel suo periodo più ricercato dell'anno.",
       },
     ],
     bottomTagline: "Tre notti. Un inizio d'anno indimenticabile.",
@@ -56,59 +60,50 @@ export const it: Dictionary = {
   },
   experience: {
     eyebrow: "L'ESPERIENZA DI TRE NOTTI",
-    heading: "Un po' più di tempo per festeggiare bene.",
+    heading: "Tre notti senza fretta per accogliere il nuovo anno.",
     description:
-      "Il pacchetto nasce intorno alla serata di Capodanno, con il giusto tempo per arrivare, vivere il riad e concedersi un hammam e un massaggio rigeneranti.",
+      "Pensato attorno alla serata di Capodanno, questo soggiorno di tre notti ti regala il tempo di goderti ogni momento: vivere Marrakech nella sua settimana più vibrante, rigenerarti nel nostro hammam a lume di candela con gommage da 30 min e massaggio da 1 ora, e brindare con una cena marocchina.",
     dates: [
       { id: "dec30", label: "30 dic — 2 gen" },
       { id: "dec31", label: "31 dic — 3 gen" },
     ],
     cta: "Verifica disponibilità",
-    hammamBadge: "Hammam marocchino tradizionale & massaggio inclusi",
+    hammamBadge: "Gommage 30 min & massaggio 1h inclusi",
     hammamAlt: "Hammam marocchino tradizionale al Riad Mazal",
   },
   rooms: {
-    eyebrow: "SCEGLI IL TUO SOGGIORNO",
-    heading: "Una camera per due, o spazio per il tuo gruppo.",
+    eyebrow: "CAMERE & SUITE",
+    heading: "Le camere e suite del Riad Mazal.",
     description:
-      "Scegli la soluzione più adatta alla tua festa. Ogni opzione è su richiesta, senza alcun pagamento anticipato.",
-    double: {
-      badge: "PER DUE",
-      title: "Camera doppia",
-      description: "Un soggiorno di tre notti per due ospiti.",
-      price: "Da 350 €",
-      perNight: "/ notte",
-      totalNote: "1.050 € totali per 3 notti",
-      cta: "Richiedi camera doppia",
-      imageAlt: "Suite doppia al Riad Mazal",
-    },
-    group: {
-      badge: "PER 3–4 OSPITI",
-      title: "Camere triple & quadruple",
-      description:
-        "Piccoli gruppi e famiglie possono richiedere una camera allestita per tre o quattro ospiti.",
-      price: "Preventivo su misura",
-      totalNote: "Disponibile su richiesta",
-      cta: "Richiedi per 3–4 ospiti",
-      imageAlt: "Cena di gala e soggiorno per gruppi al Riad Mazal",
-    },
+      "Ogni camera e suite è arredata con gusto secondo l'autentica tradizione artigianale marocchina.",
+    items: [
+      { name: "Suite Beldi", image: "/images/rooms.webp" },
+      { name: "Suite Rose", image: "/images/room-rose.jpg" },
+      { name: "Chambre Étoile", image: "/images/rooms-alt.jpg" },
+      { name: "Chambre Bleu", image: "/images/room-bleu.jpg" },
+      { name: "Chambre Lis", image: "/images/room-lis.jpg" },
+      { name: "Chambre Soleil", image: "/images/room-soleil.webp" },
+      { name: "Chambre Lune", image: "/images/room-lune.jpg" },
+      { name: "Chambre Majorelle", image: "/images/room-majorelle.jpg" },
+    ],
   },
   exclusivity: {
     eyebrow: "UNA FESTA TUTTA PER VOI",
     headingLine1: "Rendi l'intero riad",
     headingLine2Italic: "solo vostro.",
     description:
-      "Per famiglie e amici che desiderano il riad in esclusiva, richiedete l'affitto privato completo fino a 19 ospiti.",
+      "Per famiglie e amici che desiderano il Riad Mazal tutto per sé, l'intera proprietà può essere privatizzata fino a 19 ospiti.",
     bullets: [
-      "Uso esclusivo dell'intero riad",
-      "Lo stesso pacchetto Capodanno di tre notti",
-      "Trasferimenti aeroportuali, hammam, massaggio e cenone di gala",
+      "Privatizzazione completa del riad fino a 19 ospiti",
+      "Accesso illimitato a tutti gli spazi del riad (costi aggiuntivi per alcuni servizi come hammam o massaggi)",
+      "Colazione inclusa ogni mattina",
+      "Gli altri servizi del pacchetto (trasferimenti, hammam, massaggio & cenone) vengono quotati separatamente in base al gruppo",
     ],
     cta: "Richiedi l'esclusiva",
     cardBadge: "Fino a 19 ospiti",
-    cardPrice: "2.000 €",
+    cardPrice: "Da 2.000 €",
     cardPerNight: "/ notte",
-    cardTotalNote: "6.000 € totali per 3 notti",
+    cardTotalNote: "Colazione inclusa · altri servizi quotati in base al gruppo",
     cardTitle: "Esclusiva Totale del Riad",
     cardSubtitle: "Affitto privato · su richiesta",
   },
@@ -171,19 +166,19 @@ export const it: Dictionary = {
           "La nostra proposta di Capodanno prevede un soggiorno di tre notti con due opzioni di arrivo: dal 30 dicembre al 2 gennaio, oppure dal 31 dicembre al 3 gennaio. Se desideri prolungare il soggiorno, segnalalo nelle note.",
       },
       {
-        question: "Cosa è incluso in ogni soggiorno?",
+        question: "Cosa è incluso nel pacchetto di tre notti?",
         answer:
-          "Ogni prenotazione comprende tre notti al Riad Mazal, i trasferimenti A/R dall'aeroporto di Marrakech, un hammam marocchino tradizionale con massaggio rilassante per ospite e il cenone di gala di Capodanno.",
+          "Il pacchetto di tre notti comprende il soggiorno nella camera o suite scelta, i trasferimenti A/R dall'aeroporto di Marrakech (ti basterà indicare numero di volo e orario di arrivo), un hammam marocchino tradizionale (gommage e savonnage ~30 min) seguito da un massaggio rilassante di 1 ora e il cenone marocchino di Capodanno con drink di benvenuto.",
       },
       {
-        question: "Posso richiedere una camera per più di due ospiti?",
+        question: "Posso prenotare più camere o privatizzare l'intero riad?",
         answer:
-          "Sì. Offriamo camere triple e quadruple su preventivo per piccoli gruppi e famiglie di 3 o 4 ospiti, oltre all'esclusiva dell'intero riad fino a 19 persone.",
+          "Sì. Nel modulo puoi selezionare una o più delle nostre 8 camere e suite, oppure richiedere la privatizzazione completa del riad fino a 19 ospiti (da 2.000 €/notte). La privatizzazione include la colazione ogni mattina e l'accesso illimitato a tutti gli spazi del riad; gli altri servizi (trasferimenti, hammam, massaggio e cenone) sono quotati separatamente in base al gruppo.",
       },
       {
         question: "Devo pagare quando invio una richiesta?",
         answer:
-          "No, non è richiesto alcun pagamento. Ricevute le tue date e la sistemazione preferita, il nostro team verificherà la disponibilità e ti invierà un preventivo personalizzato.",
+          "No, non è richiesto alcun pagamento. Ricevute le tue date e la selezione delle camere, il nostro team verificherà la disponibilità e ti risponderà al più presto con un preventivo su misura.",
       },
     ],
   },
@@ -201,12 +196,11 @@ export const it: Dictionary = {
     formStep: "01 / 01",
     fields: {
       checkIn: "Date di check-in",
-      bookingType: "Tipo di prenotazione",
-      bookingOptions: {
-        double: "Camera Doppia (2 ospiti)",
-        group: "Camera Tripla / Quadrupla (3–4 ospiti)",
-        exclusive: "Esclusiva Totale del Riad (fino a 19 ospiti)",
-      },
+      roomsLabel: "Camere / Privatizzazione",
+      roomsHint: "Seleziona una o più camere, oppure l'esclusiva del riad",
+      privatizationOption: "Privatizzazione completa del riad (fino a 19 ospiti)",
+      roomsRequiredError:
+        "Seleziona almeno una camera o la privatizzazione.",
       guests: "Numero di ospiti",
       fullName: "Nome e cognome",
       fullNamePlaceholder: "Il tuo nome completo",

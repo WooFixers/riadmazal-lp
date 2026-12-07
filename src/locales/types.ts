@@ -63,25 +63,10 @@ export interface Dictionary {
     eyebrow: string;
     heading: string;
     description: string;
-    double: {
-      badge: string;
-      title: string;
-      description: string;
-      price: string;
-      perNight: string;
-      totalNote: string;
-      cta: string;
-      imageAlt: string;
-    };
-    group: {
-      badge: string;
-      title: string;
-      description: string;
-      price: string;
-      totalNote: string;
-      cta: string;
-      imageAlt: string;
-    };
+    items: {
+      name: string;
+      image: string;
+    }[];
   };
   exclusivity: {
     eyebrow: string;
@@ -138,12 +123,10 @@ export interface Dictionary {
     formStep: string;
     fields: {
       checkIn: string;
-      bookingType: string;
-      bookingOptions: {
-        double: string;
-        group: string;
-        exclusive: string;
-      };
+      roomsLabel: string;
+      roomsHint: string;
+      privatizationOption: string;
+      roomsRequiredError: string;
       guests: string;
       fullName: string;
       fullNamePlaceholder: string;
